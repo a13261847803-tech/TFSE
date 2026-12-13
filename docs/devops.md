@@ -8,7 +8,7 @@ Merge repository updates with the current team revision and inspect `git status`
 
 ## Continuous integration
 
-`.github/workflows/checks.yml` triggers on push, pull request and manual dispatch. The matrix contains Ubuntu/Windows and Python 3.11/3.12. Each job installs pinned development dependencies, runs Ruff and pytest, generates a new synthetic DB and checks integrity. Workflow permissions are read-only and checkout does not persist Git credentials.
+`.github/workflows/checks.yml` triggers on push, pull request and manual dispatch. The matrix contains Ubuntu/Windows and Python 3.11/3.12. Each job installs pinned development dependencies, runs Ruff and pytest, generates a new synthetic DB and checks integrity. `PYTHONUTF8=1` keeps Python text output consistent across Windows and Linux, including Chinese demo messages. Workflow permissions are read-only and checkout does not persist Git credentials.
 
 The configuration uses [checkout](https://github.com/actions/checkout) and [setup-python](https://github.com/actions/setup-python). Include `.github` in the uploaded repository and retain each matrix job's result link with the candidate revision. Local execution results are recorded in [verification](evidence/verification.md).
 
